@@ -200,13 +200,14 @@ class GreggStrokeAnalyzer(
     private fun isUnderDashW(candidate: RawStroke, host: RawStroke, u: Float): Boolean {
         val cb = candidate.boundingBox
         val hb = host.boundingBox
-        if (candidate.arcLength !in (0.20f * u)..(0.95f * u)) return false
+        if (candidate.arcLength !in (0.18f * u)..(0.62f * u)) return false
+        if (abs(computeSignedCamberRatio(candidate.points)) > 0.11f) return false
         val start = candidate.points.first()
         val end = candidate.points.last()
         val angle = abs(mathAngleDeg(start, end))
-        if (angle > 24f) return false // Must be horizontal left-to-right
-        val horizontallyAligned = cb.centerX in (hb.left - 0.3f * u)..(hb.right + 0.4f * u)
-        val directlyBelow = cb.top >= hb.bottom - 0.15f * u && cb.top <= hb.bottom + 0.75f * u
+        if (angle > 22f) return false // Must be horizontal straight left-to-right
+        val horizontallyAligned = cb.centerX in (hb.left - 0.2f * u)..(hb.right + 0.25f * u)
+        val directlyBelow = cb.top >= hb.bottom - 0.12f * u && cb.top <= hb.bottom + 0.65f * u
         return horizontallyAligned && directlyBelow
     }
 
@@ -674,7 +675,6 @@ class GreggStrokeAnalyzer(
         val camber = computeSignedCamberRatio(pts) // signed max perpendicular offset / chord
         val absCamber = abs(camber)
         val arcToChord = arcLen / chord
-        val totalTurn = totalSignedTurningDeg(pts) // < 0 is CW in math coords, let's rely on camber sign!
 
         // 1. Deep compact hooks ('o' vs 'u') and large 150-deg sweeping blends ('df' vs 'jnt')
         if (arcToChord >= 1.32f || absCamber >= 0.34f) {

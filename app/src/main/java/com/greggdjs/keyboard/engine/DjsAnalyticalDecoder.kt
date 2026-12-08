@@ -254,16 +254,23 @@ class DjsAnalyticalDecoder(
             }
         }
 
-        // 6. Pure Out-of-Vocabulary (OOV) Phonetic Grapheme Synthesis
-        // Guarantees every shorthand stroke sequence has an analytical phonetic reading even if coined/novel!
+        // 6. Pure Phonetic Grapheme Synthesis (DJS Lesson 1-6 direct phonetic writing)
+        // If direct phonetic transcription yields a verified English word (e.g. k-a-t -> "cat",
+        // t-e-l-e-p-o-r-t -> "teleport"), award high analytical confidence; otherwise keep as OOV fallback.
         val purePhonetic = synthesizePurePhoneticSpelling(norm)
         if (purePhonetic.isNotEmpty()) {
-            val baseScore = if (found.isEmpty()) 58f else 32f
+            val isVerifiedWord = dictionary.isKnownEnglishWord(purePhonetic.lowercase())
+            val baseScore = when {
+                isVerifiedWord -> 84f
+                found.isEmpty() -> 58f
+                else -> 34f
+            }
             addCandidate(
                 purePhonetic,
                 baseScore,
                 CandidateSource.ANALYTICAL_RULE,
-                "DJS Phonetic Synthesis ($norm)"
+                if (isVerifiedWord) "DJS Direct Phonetic Rule ($norm → $purePhonetic)"
+                else "DJS Phonetic Synthesis ($norm)"
             )
         }
 
@@ -472,17 +479,19 @@ class DjsAnalyticalDecoder(
                 }
                 val vScore = scoreExpressedVowels(tokens, w)
                 if (vScore >= 0.45f) {
+                    val extraChars = max(0, w.length - (tokens.size + 1))
+                    val concisenessBonus = (10f - extraChars * 3.0f).coerceIn(0f, 10f)
                     out.add(
                         Triple(
                             w,
-                            56f + 18f * vScore,
+                            52f + 16f * vScore + concisenessBonus,
                             "DJS Phonetic Skeleton [$skel] & Vowel Rule"
                         )
                     )
                 }
             }
         }
-        return out.sortedByDescending { it.second }.take(6)
+        return out.sortedWith(compareByDescending<Triple<String, Float, String>> { it.second }.thenBy { it.first.length }).take(10)
     }
 
     /**
