@@ -142,7 +142,7 @@
             android:minWidth="0dp"
             android:minHeight="0dp"
             android:padding="0dp"
-            android:text="?123"
+            android:text="\?123"
             android:textAllCaps="false"
             android:textColor="@color/gboard_key_text"
             android:textSize="13sp" />
