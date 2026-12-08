@@ -1,0 +1,74 @@
+name: Build Gregg DJS Keyboard APK
+
+on:
+  push:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Unpack initial project bundle if present
+        run: |
+          if [ -f project_source.zip ]; then
+            echo "Unpacking project_source.zip into repository root..."
+            unzip -oq project_source.zip
+            rm -f project_source.zip
+            chmod +x ./gradlew
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "Unpack GreggDjsKeyboard Android project source tree"
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+            fi
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ensure gradlew is executable
+        run: chmod +x ./gradlew
+
+      - name: Run unit tests (35,828-word DJS Dictionary + Vector & Analytical Engine)
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Build installable Android APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Stage APK for download
+        run: cp app/build/outputs/apk/debug/app-debug.apk GreggDjsKeyboard.apk
+
+      - name: Upload APK as Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GreggDjsKeyboard-APK
+          path: GreggDjsKeyboard.apk
+          if-no-files-found: error
+
+      - name: Publish direct-download APK to GitHub Releases
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          name: "Gregg DJS Keyboard — Latest Android APK"
+          body: |
+            Tap **`GreggDjsKeyboard.apk`** under **Assets** below on your Android phone to download and install directly (no unzipping required).
+          files: GreggDjsKeyboard.apk
+          prerelease: false
