@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_surface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Gregg DJS Handwriting Settings"
+            android:textColor="@color/gboard_key_text"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="18dp"
+            android:text="Modeled on Gboard Handwriting • Diamond Jubilee Series"
+            android:textColor="@color/gboard_key_text_secondary"
+            android:textSize="13sp" />
+
+        <!-- Auto-Commit Dwell Speed -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_gboard_pad"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Auto-Commit Handwriting Speed"
+                    android:textColor="@color/gboard_key_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvDwellValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="850 ms"
+                    android:textColor="@color/gboard_accent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Time after lifting stylus/finger to allow dots, under-dashes, or disjoined endings before committing."
+                android:textColor="@color/gboard_key_text_secondary"
+                android:textSize="12sp" />
+
+            <SeekBar
+                android:id="@+id/seekDwellDelay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- Proportional Stroke Unit (1U) Calibration -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_gboard_pad"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Shorthand Proportion Scale (1U)"
+                    android:textColor="@color/gboard_key_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvScaleValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="100%"
+                    android:textColor="@color/gboard_accent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Calibrates the threshold between short/medium/long strokes (t/d/td, k/g, r/l, e/a)."
+                android:textColor="@color/gboard_key_text_secondary"
+                android:textSize="12sp" />
+
+            <SeekBar
+                android:id="@+id/seekStrokeScale"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- Ink Stroke Thickness -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_gboard_pad"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Stroke Ink Thickness"
+                    android:textColor="@color/gboard_key_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvInkWidthValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="3.6 dp"
+                    android:textColor="@color/gboard_accent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/seekInkWidth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- Gboard Behavior Toggles -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_gboard_pad"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swAutoSpace"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Auto-space after shorthand words"
+                android:textColor="@color/gboard_key_text" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swAutoCap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Auto-capitalize sentences"
+                android:textColor="@color/gboard_key_text" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swDoubleSpacePeriod"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Double-space inserts period"
+                android:textColor="@color/gboard_key_text" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swShowBreakdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Show GST stroke pill &amp; Dict/Analytical badges"
+                android:textColor="@color/gboard_key_text" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swHaptic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Haptic feedback on keypress"
+                android:textColor="@color/gboard_key_text" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSettingsDone"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="18dp"
+            android:text="Save &amp; Return" />
+
+    </LinearLayout>
+</ScrollView>

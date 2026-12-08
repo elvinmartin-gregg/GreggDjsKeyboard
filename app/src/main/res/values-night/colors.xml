@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gboard Material 3 Dark Theme Palette -->
+    <color name="gboard_bg">#1E2025</color>
+    <color name="gboard_pad_surface">#282B32</color>
+    <color name="gboard_pad_stroke">#3A3F4B</color>
+    <color name="gboard_ink">#F1F5F9</color>
+    <color name="gboard_accent">#8AB4F8</color>
+    <color name="gboard_accent_on">#111827</color>
+    <color name="gboard_baseline">#4A5568</color>
+    <color name="gboard_guide_dashed">#384152</color>
+    <color name="gboard_watermark">#6E7787</color>
+    <color name="gboard_key_bg">#32363F</color>
+    <color name="gboard_key_special_bg">#262930</color>
+    <color name="gboard_key_text">#F3F4F6</color>
+    <color name="gboard_key_text_secondary">#9CA3AF</color>
+    <color name="gboard_candidate_primary">#8AB4F8</color>
+    <color name="gboard_candidate_primary_bg">#293852</color>
+    <color name="gboard_pill_bg">#2F3542</color>
+
+    <color name="app_surface">#14161A</color>
+    <color name="app_card_bg">#20232A</color>
+</resources>

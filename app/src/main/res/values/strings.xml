@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gregg DJS Keyboard</string>
+    <string name="ime_name">Gregg Shorthand (Diamond Jubilee)</string>
+    <string name="ime_subtype_en_us">English (US) • Gregg DJS Shorthand</string>
+    <string name="settings_title">Gregg DJS Handwriting Settings</string>
+    <string name="write_gregg_here">Write Gregg DJS shorthand here</string>
+    <string name="spacebar_label">Gregg Diamond Jubilee</string>
+    <string name="inspector_ready_prompt">Draw any Gregg Shorthand (Diamond Jubilee) outline below to inspect its live geometric stroke breakdown, dictionary matches, and analytical DJS rule decoding.</string>
+</resources>

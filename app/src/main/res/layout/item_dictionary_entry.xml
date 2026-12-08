@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="7dp"
+    android:background="@drawable/bg_gboard_pad"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvEntryWord"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="government"
+            android:textColor="@color/gboard_key_text"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvEntryGst"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="monospace"
+            android:text="GST: g-v-m"
+            android:textColor="@color/gboard_candidate_primary"
+            android:textSize="12.5sp" />
+
+        <TextView
+            android:id="@+id/tvEntryTag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="DJS Brief Form • Trace"
+            android:textColor="@color/gboard_key_text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <com.greggdjs.keyboard.ui.GreggOutlinePreviewView
+        android:id="@+id/outlinePreview"
+        android:layout_width="124dp"
+        android:layout_height="62dp"
+        android:background="@drawable/bg_gst_pill" />
+
+</LinearLayout>
