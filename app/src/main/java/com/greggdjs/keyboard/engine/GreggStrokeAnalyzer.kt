@@ -517,11 +517,12 @@ class GreggStrokeAnalyzer(
      */
     private fun splitCurveSlice(pts: List<StrokePoint>, u: Float): List<List<StrokePoint>> {
         val totalLen = polylineLength(pts)
-        if (pts.size < 6 || totalLen < 0.36f * u) {
+        if (pts.size < 8 || totalLen < 0.56f * u) {
             return listOf(pts)
         }
 
-        // Step A: Find sharp corners (cusps)
+        // Step A: Find sharp corners (cusps) — require genuine local cusp sharpness so smooth hooks
+        // ('o', 'u') and sweeping blends ('df', 'jnt') are never split at their curved apex.
         val win = max(2, min(4, pts.size / 6))
         val cornerIndices = mutableListOf<Int>()
         var idx = win
@@ -539,9 +540,11 @@ class GreggStrokeAnalyzer(
                         peakIdx = k
                     }
                 }
+                val localVertexSharpness = abs(turningAngleDeg(pts[peakIdx - 1], pts[peakIdx], pts[peakIdx + 1]))
                 val prevCut = cornerIndices.lastOrNull() ?: 0
-                if (polylineLength(pts.subList(prevCut, peakIdx + 1)) >= 0.16f * u &&
-                    polylineLength(pts.subList(peakIdx, pts.size)) >= 0.16f * u
+                if (localVertexSharpness >= 30f &&
+                    polylineLength(pts.subList(prevCut, peakIdx + 1)) >= 0.18f * u &&
+                    polylineLength(pts.subList(peakIdx, pts.size)) >= 0.18f * u
                 ) {
                     cornerIndices.add(peakIdx)
                     idx = peakIdx + win + 1
